@@ -6,6 +6,17 @@ const { handleCommand } = require('./commands');
 const TOKEN = process.env.DISCORD_TOKEN;
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+const express = require("express");
+const app = express();
+
+app.get("/", (req, res) => {
+  res.send("Bot Nano está corriendo!");
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Servidor web escuchando en puerto ${PORT}`);
+});
 
 client.once('ready', () => {
   console.log(` Bot conectado como ${client.user.tag}`);
